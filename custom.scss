@@ -1,0 +1,25 @@
+/*-- scss:defaults --*/
+$presentation-heading-color: #2E8B57;
+$link-color: #2E8B57;
+$code-color: #6A1B9A;
+
+/*-- scss:rules --*/
+.reveal .slide-background {
+  background-color: #FAFAFA;
+}
+
+.reveal h1, .reveal h2 {
+  color: #2E8B57;
+}
+
+.reveal .callout-tip {
+  border-left-color: #2E8B57;
+}
+
+.reveal .callout-important {
+  border-left-color: #E65100;
+}
+
+.reveal .callout-note {
+  border-left-color: #1565C0;
+}

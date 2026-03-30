@@ -1,0 +1,473 @@
+---
+title: "Revisión de código en la practica"
+subtitle: "cómo revisamos código en proyectos abiertos"
+author: "Yanina Bellini Saibene"
+date: "2026-03-26"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    slide-number: true
+    hash-type: number
+    center: true
+    transition: fade
+    auto-animate: true
+    logo: https://ropensci.org/images/logo-dark.svg
+lang: es
+execute:
+  echo: true
+  eval: false
+---
+
+
+## ¿Qué es rOpenSci? {.smaller}
+
+:::: {.columns}
+
+::: {.column width="60%"}
+::: {.incremental}
+- Comunidad que fomenta una cultura de **software abierto y reproducible**
+- Desarrolla **herramientas en R** para el acceso a datos y métodos abiertos 
+- Mantiene **infraestructura técnica** compartida
+- Promueve la **capacitación** y el **intercambio de conocimiento**
+- Más de **300 paquetes** revisados por pares
+:::
+🔗 [ropensci.org](https://ropensci.org)
+
+:::
+
+::: {.column width="40%"}
+![](https://ropensci.org/images/community.png){fig-align="center" width="450"}
+:::
+
+::::
+
+::: {.notes}
+rOpenSci es una organización sin fines de lucro que trabaja para
+hacer que la ciencia sea más abierta y reproducible.
+Su modelo de revisión de software por pares es uno de los pilares fundamentales.
+:::
+
+---
+
+## ¿Qué es la revisión de software por pares? {.smaller}
+
+> Un proceso **abierto**, **transparente** y **amigable** donde se revisan paquetes de R
+> por personas expertas de la comunidad, de manera similar a la revisión de
+> artículos científicos.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+### El proceso
+::: {.incremental}
+1. 📝 Autor/a envía el paquete
+2. 👀 Editor/a evalúa el alcance
+3. 🤖 Chequeos automáticos (pkgcheck)
+4. 🔍 Se asignan **2 revisores/as**
+5. 💬 Revisión abierta en GitHub
+6. ✅ Paquete aceptado (o se solicitan cambios)
+:::
+:::
+
+::: {.column width="50%"}
+### ¿Qué se revisa?
+::: {.incremental}
+- Licencia abierta
+- Documentación completa
+- Pruebas (tests)
+- Experiencia de uso
+- Buenas prácticas
+- Interoperabilidad
+:::
+:::
+
+::::
+
+::: {.notes}
+El proceso se realiza de forma abierta en GitHub Issues.
+Esto permite transparencia y aprendizaje comunitario.
+Todo el mundo puede aprender de las revisiones publicadas.
+Se busca un ambiente constructivo y colaborativo, no competitivo.
+Se revisan standares, que siempre son muy utiles si se aplican.
+:::
+
+---
+
+## Las 4 funciones principales de la revisión de código
+
+::: {.r-fit-text}
+🎓 **Mentoría** · 📏 **Consistencia** · ✅ **Corrección** · 🤝 **Confianza**
+:::
+
+---
+
+## 🎓 Mentoría {.smaller}
+
+La revisión de código es una **oportunidad de aprendizaje** bidireccional:
+
+> *Es una de las formas más efectivas de transferencia de conocimiento en equipos de desarrollo.*
+
+:::: {.columns}
+
+::: {.column width="50%"}
+### Para quien desarrolla
+::: {.incremental}
+- Recibe retroalimentación constructiva
+- Aprende mejores prácticas
+- Mejora habilidades de programación
+- Descubre nuevos patrones y herramientas
+- Aplica estándares de calidad
+:::
+:::
+
+::: {.column width="50%"}
+### Para quien revisa
+::: {.incremental}
+- Aprende de otros estilos de código
+- Profundiza conocimiento técnico
+- Desarrolla habilidades de comunicación
+- Contribuye a la comunidad
+:::
+:::
+
+::::
+
+
+::: {.notes}
+La mentoría en rOpenSci es explícita.
+Editores, revisores y autores participan de una manera que
+todos se beneficien del proceso.
+:::
+
+---
+
+## 📏 Consistencia {.smaller}
+
+La revisión asegura que los paquetes cumplan **estándares comunes**.
+
+::: {.incremental}
+- 📖 **Documentación**: README, viñetas, páginas de ayuda, guias de contribución
+- 🧪 **Pruebas**: cobertura adecuada con `testthat` o similar
+- 📁 **Estructura**: organización estándar de paquetes R
+- 🔄 **Integración continua**: CI/CD configurado (GitHub Actions)
+- 📝 **DESCRIPTION**: campos completos (URL, License)
+- 🏷️ **Nomenclatura**: nombres de paquete y funciones claros y sin conflictos
+:::
+
+> Esto facilita que otras personas puedan **usar, contribuir y mantener** el software.
+
+::: {.notes}
+rOpenSci tiene una guía de desarrollo que establece estos estándares:
+https://devguide.ropensci.org/es/index.es.html
+pkgcheck automatiza la verificación de muchos de estos estándares.
+:::
+
+---
+
+## ✅ Corrección {.smaller}
+
+La revisión busca **errores, problemas lógicos y oportunidades de mejora**.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+### Se busca verificar
+::: {.incremental}
+- ¿El código hace lo que dice?
+- ¿Los resultados son correctos?
+- ¿Se manejan los errores adecuadamente?
+- ¿Hay problemas de rendimiento?
+:::
+:::
+
+::: {.column width="50%"}
+### Herramientas que ayudan
+::: {.incremental}
+- `R CMD check` ✔️
+- `goodpractice` ✔️
+- `pkgstats` 📊
+- `covr` (cobertura de tests) ✔️
+- `lintr` (estilo de código) ✔️
+:::
+:::
+::::
+
+> `{pkgcheck}` integra **todas estas herramientas** en un solo reporte.
+
+::: {.notes}
+La corrección no es solo encontrar bugs.
+Es asegurar que el software sea robusto, confiable y mantenible.
+:::
+
+---
+
+## 🤝 Confianza {.smaller}
+
+El proceso de revisión genera **confianza** en múltiples niveles.
+
+::: {.incremental}
+- **Usuarios/as**: saben que el paquete fue revisado por personas expertas
+- **Autores/as**: tienen la certeza de que su software cumple altos estándares
+- **Comunidad**: puede confiar en la calidad del ecosistema rOpenSci
+- **Ciencia**: reproducibilidad y sustentabilidad
+:::
+
+. . .
+
+:::{.callout-tip}
+## Sello de calidad
+Los paquetes revisados por rOpenSci se publican bajo la organización
+`ropensci` y tienen una etiqueta de revisión lo que actúa como un **sello de calidad**.
+:::
+
+::: {.notes}
+La confianza también se extiende a las revistas científicas.
+Algunas revistas como JOSS y JOSE tienen un fast track para paquetes
+ya revisados por rOpenSci.
+:::
+
+---
+
+## 📦 El paquete `{pkgcheck}` {.smaller}
+
+> Verifica si un paquete está **listo para ser enviado** al sistema de
+> revisión por pares de rOpenSci.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+### ¿Qué hace?
+- Ejecuta `R CMD check`
+- Integra `goodpractice`
+- Calcula estadísticas con `pkgstats`
+- Verifica la estructura del paquete
+- Genera un reporte de "Listo / No listo"
+:::
+
+::: {.column width="50%"}
+### ¿Para quién es?
+- 👩‍💻 **Autores/as** de paquetes
+- 🔍 **Revisores/as** de paquetes
+- 👨‍💼 **Editores/as** del proceso
+- 🧑‍🤝‍🧑 **Cualquier persona** que revise código R
+:::
+
+::::
+
+🔗 [docs.ropensci.org/pkgcheck](https://docs.ropensci.org/pkgcheck/)
+
+::: {.notes}
+pkgcheck fue creado para automatizar y estandarizar las verificaciones
+que hacen los editores.
+Pero es útil para cualquier persona que quiera verificar la calidad
+de un paquete de R.
+:::
+
+---
+
+## `pkgcheck()`: la función principal {.smaller auto-animate=true}
+
+```{r}
+library(pkgcheck)
+
+# Ejecutar todas las verificaciones
+salida <- pkgcheck::pkgcheck()
+```
+
+::: {.notes}
+La función pkgcheck() es la pieza central del paquete.
+Toma un directorio local con un paquete de R y ejecuta
+docenas de verificaciones automáticas.
+:::
+
+---
+
+## `summary()`: ¿Está listo para enviar? {.smaller}
+
+```{r}
+summary(salida)
+```
+
+```
+── inventarioRRNN 0.0.0.9000 ──────────────────────────────────────────────────────────────
+
+✔ Package name is available
+✖ does not have a 'codemeta.json' file.
+✖ does not have a 'contributing' file.
+✔ uses 'roxygen2'.
+✔ 'DESCRIPTION' has a URL field.
+✔ 'DESCRIPTION' has a BugReports field.
+✔ Package has at least one HTML vignette
+✖ These functions do not have examples: [mapear_censos, mapear_especie].
+✖ Package has no continuous integration checks.
+✖ Package coverage failed
+✖ R CMD check found 1 error.
+✖ R CMD check found 1 warning.
+ℹ Some goodpractice linters failed.
+
+ℹ Current status:
+✖ Keep trying, you'll get there ...
+
+ℹ 'pkgcheck' version: 0.1.2.240
+```
+
+> ✔️ = Pasa la verificación | ✖️ = Necesita corrección
+
+---
+
+## `list_pkgchecks()`: ¿Qué se verifica? {.smaller}
+
+```{r}
+list_pkgchecks()
+```
+
+```
+## ℹ The following checks are currently implemented in pkgcheck:
+## 1. pkgchk_has_bugs
+## 2. pkgchk_has_citation
+## 3. pkgchk_has_contributing
+## 4. pkgchk_has_scrap
+## 5. pkgchk_has_url
+## 6. pkgchk_has_vignettes
+## 7. pkgchk_ci
+## 8. pkgchk_coverage
+## 9. pkgchk_fns_have_examples
+## 10. pkgchk_fns_have_return_vals
+## 11. pkgchk_pkg_name_available
+## 12. pkgchk_uses_roxygen2
+## ...
+```
+
+> Cada verificación (`pkgchk_*`) evalúa un aspecto específico de la calidad.
+
+---
+
+## Ejemplos 
+
+* Paquete eph [chequeos](https://github.com/ropensci/software-review/issues/593#issuecomment-1608404055), [comentarios revisora](https://github.com/ropensci/software-review/issues/593#issuecomment-1709968472), [respuesta autora](https://github.com/ropensci/software-review/issues/593#issuecomment-1714421144) y [aceptacion final](https://github.com/ropensci/software-review/issues/593#issuecomment-1718632140)
+
+* Paquete inventarioRRNN (uso local)
+
+
+::: {.notes}
+Demostración paso a paso si hay tiempo. 
+:::
+
+---
+
+## Forma de comunicación
+
+::: {.incremental}
+
+- Comunicación amable y constructiva
+- Ofrecer: 
+  - Seguridad
+  - Sugerencia/Decisión
+  - Seguimiento
+
+:::
+
+---
+
+## Usando `{pkgcheck}` fuera de rOpenSci {.smaller}
+### Ideas para tu equipo u organización
+
+::: {.incremental}
+- 🏢 **En tu organización**: estándar de calidad para paquetes internos
+- 🎓 **En la universidad**: [enseñar](https://intro-programacion.netlify.app/d_checklist) [buenas prácticas](https://github.com/paocorrales/jtp) a [estudiantes](https://github.com/LucaGiu204/meteoR/issues/4) 
+- 👥 **En tu comunidad**: revisar paquetes de colegas
+- 🔄 **En CI/CD**: verificaciones automáticas en cada commit
+- 📝 **Pre-CRAN**: preparar tu paquete antes de enviarlo a CRAN
+:::
+
+---
+
+## Cómo incorporar la revisión en tu flujo {.smaller}
+
+### Crear tu propia lista de verificación
+
+```{r}
+# Puedes usar pkgcheck como base y agregar tus propias verificaciones
+x <- pkgcheck("mi-paquete")
+
+# Verificar aspectos específicos
+summary(x)  # Resumen ejecutivo
+
+# Exportar y personalizar el reporte
+md <- checks_to_markdown(x)
+
+# Agregar tus propias observaciones al Markdown
+
+observaciones <- "
+
+## Observaciones adicionales
+
+- ...
+"
+
+writeLines(paste0(md, observaciones), "revision.md")
+```
+
+---
+
+### Aspectos a evaluar manualmente
+
+| Aspecto | Pregunta clave |
+|---------|----------------|
+| 🎓 Mentoría | ¿El código usa (y enseña) buenas prácticas? |
+| 📏 Consistencia | ¿Sigue los estándares del equipo? |
+| ✅ Corrección | ¿Los resultados son verificables? |
+| 🤝 Confianza | ¿Usarias/recomendarias este paquete? |
+
+---
+
+## Recursos {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+### 📚 Documentación
+- [Guía de desarrollo rOpenSci](https://devguide.ropensci.org/es/index.es.html)
+- [Documentación de pkgcheck](https://docs.ropensci.org/pkgcheck/)
+- [Lista de verificaciones](https://docs.ropensci.org/pkgcheck/articles/list-checks.html)
+- [pkgcheck GitHub Action](https://github.com/ropensci-review-tools/pkgcheck-action)
+:::
+
+::: {.column width="50%"}
+### 🔗 Más recursos
+- [rOpenSci](https://ropensci.org)
+- [Paquetes revisados](https://ropensci.org/packages/)
+- [Blog de rOpenSci](https://ropensci.org/blog/)
+- [Guía para revisores/as](https://devguide.ropensci.org/es/softwarereview_reviewer.es.html)
+:::
+
+::::
+
+### 🛠️ Herramientas relacionadas
+
+| Paquete | Función |
+|---------|---------|
+| [`goodpractice`](https://docs.ropensci.org/goodpractice/) | Buenas prácticas de desarrollo |
+| [`pkgstats`](https://docs.ropensci.org/pkgstats/) | Estadísticas de paquetes |
+| [`srr`](https://docs.ropensci.org/srr/) | Estándares para software estadístico |
+
+Para Python existe [pyOpenSci](https://www.pyopensci.org)
+
+---
+
+## ¡Gracias! 🙏 {.center}
+
+### ¿Preguntas?
+
+<br>
+
+Yanina Bellini Saibene
+
+🔗 [ropensci.org](https://ropensci.org)
+
+<br>
+
+:::{.callout-note}
+## ¡Participa!
+¿Te interesa revisar paquetes? → [Registrarse para revisar](https://ropensci.org/software-review/)
+:::
